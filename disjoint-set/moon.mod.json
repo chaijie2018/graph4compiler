@@ -1,0 +1,9 @@
+{
+  "name": "chaijie/disjoint-set",
+  "version": "0.1.3",
+  "readme": "README.md",
+  "repository": "https://github.com/chaijie2018/disjoint-set",
+  "license": "Apache-2.0",
+  "keywords": ["disjoint-set", "union-find", "unification"],
+  "description": "A optimized implementation of union-find in MoonBit."
+}
