@@ -1,0 +1,9 @@
+{
+  "name": "chaijie/graph4compiler",
+  "version": "0.1.4",
+  "readme": "README.md",
+  "repository": "https://github.com/chaijie2018/graph4compiler",
+  "license": "Apache-2.0",
+  "keywords": ["graph algorithm", "data-structure"],
+  "description": "A graph algorithm library for compiler development."
+}

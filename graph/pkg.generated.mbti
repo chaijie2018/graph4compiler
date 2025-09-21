@@ -1,0 +1,85 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "chaijie/graph4compiler/graph"
+
+// Values
+
+// Errors
+type CycleDetected
+impl Show for CycleDetected
+
+// Types and methods
+type Bfs
+fn[N, E] Bfs::new(Graph[N, E], NodeIndex) -> Self
+fn[N, E] Bfs::next(Self, Graph[N, E]) -> NodeIndex?
+
+type Dfs
+fn Dfs::from_parts(Array[NodeIndex], VisitMap) -> Self
+fn Dfs::move_to(Self, NodeIndex) -> Unit
+fn[N, E] Dfs::new(Graph[N, E], NodeIndex) -> Self
+fn[N, E] Dfs::next(Self, Graph[N, E]) -> NodeIndex?
+fn Dfs::reset(Self) -> Unit
+
+type DfsPostOrder
+fn DfsPostOrder::move_to(Self, NodeIndex) -> Unit
+fn[N, E] DfsPostOrder::new(Graph[N, E], NodeIndex) -> Self
+fn[N, E] DfsPostOrder::next(Self, Graph[N, E]) -> NodeIndex?
+fn DfsPostOrder::reset(Self) -> Unit
+
+type Edge[E]
+impl[E : Eq] Eq for Edge[E]
+impl[E : Hash] Hash for Edge[E]
+impl[E : Show] Show for Edge[E]
+
+type EdgeIndex
+impl Eq for EdgeIndex
+impl Hash for EdgeIndex
+impl Show for EdgeIndex
+
+type Graph[N, E]
+fn[N, E : Default] Graph::add_edge(Self[N, E], NodeIndex, NodeIndex, weight? : E) -> EdgeIndex
+fn[N : Default, E] Graph::add_node(Self[N, E], weight? : N) -> NodeIndex
+fn[N, E] Graph::capacity(Self[N, E]) -> (Int, Int)
+fn[N, E] Graph::edge_count(Self[N, E]) -> Int
+fn[N, E : Eq + Hash] Graph::edges(Self[N, E], NodeIndex) -> Iter[Edge[E]]
+fn[N : Default + Eq + Hash, E : Default] Graph::extend_with_edges(Self[N, E], Iter[(N, N)]) -> Unit
+fn[N : Default + Eq + Hash, E : Default] Graph::extend_with_edges_with_weights(Self[N, E], Iter[(N, N, E)]) -> Unit
+fn[N, E] Graph::find_edge(Self[N, E], NodeIndex, NodeIndex) -> EdgeIndex?
+fn[N, E] Graph::find_edge_undirected(Self[N, E], NodeIndex, NodeIndex) -> EdgeIndex?
+fn[N : Default + Eq + Hash, E : Default] Graph::from_edges(Iter[(N, N)], directed? : Bool) -> Self[N, E]
+fn[N : Default + Eq + Hash, E : Default] Graph::from_edges_with_weights(Iter[(N, N, E)], directed? : Bool) -> Self[N, E]
+fn[N, E] Graph::is_cyclic(Self[N, E]) -> Bool
+fn[N, E] Graph::is_directed(Self[N, E]) -> Bool
+fn[N, E] Graph::neighbors(Self[N, E], NodeIndex) -> Iter[NodeIndex]
+fn[N, E] Graph::new(directed? : Bool) -> Self[N, E]
+fn[N, E] Graph::node_count(Self[N, E]) -> Int
+fn[N, E] Graph::remove_edge(Self[N, E], EdgeIndex) -> E?
+fn[N, E] Graph::remove_node(Self[N, E], NodeIndex) -> N?
+fn[N, E : Default] Graph::try_add_edge(Self[N, E], NodeIndex, NodeIndex, weight? : E) -> EdgeIndex raise
+fn[N : Default, E] Graph::try_add_node(Self[N, E], weight? : N) -> NodeIndex raise
+fn[N, E] Graph::with_capacity(Int, Int, directed? : Bool) -> Self[N, E]
+impl[N : Show, E : Show] Show for Graph[N, E]
+
+type Lca[N, E]
+fn[N, E] Lca::new(Graph[N, E], NodeIndex) -> Self[N, E] raise CycleDetected
+fn[N, E] Lca::query(Self[N, E], NodeIndex, NodeIndex) -> NodeIndex
+fn[N, E] Lca::reset(Self[N, E], root? : NodeIndex) -> Unit
+
+type NodeIndex
+fn NodeIndex::index(Self) -> Int
+impl Compare for NodeIndex
+impl Eq for NodeIndex
+impl Hash for NodeIndex
+impl Show for NodeIndex
+
+type Topo
+fn[N, E] Topo::empty(Graph[N, E]) -> Self
+fn[N, E] Topo::new(Graph[N, E]) -> Self
+fn[N, E] Topo::next(Self, Graph[N, E]) -> NodeIndex?
+
+type VisitMap
+fn VisitMap::new() -> Self
+
+// Type aliases
+
+// Traits
+
